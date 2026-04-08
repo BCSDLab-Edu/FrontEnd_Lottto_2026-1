@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Beginner Lotto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header class="site-header">
+        <div class="logo">Beginner Lotto</div>
+        <nav>
+            <a href="#" class="active">Purchase</a>
+            <a href="#">Results</a>
+            <a href="#">History</a>
+            <a href="#">Winners</a>
+        </nav>
+        <button class="sign-in">Sign In</button>
+    </header>
+
+    <main>
+        <!-- 잭팟 배너 -->
+        <section class="jackpot-banner">
+            <p class="jackpot-label">현재 1등 당첨 금액</p>
+            <h2 class="jackpot-amount">₩42,500,000</h2>
+            <p class="jackpot-sub">행운의 번호를 선택하고 다음 당첨자가 되어 보세요!</p>
+        </section>
+
+        <!-- 2컬럼 레이아웃 -->
+        <div class="content-layout">
+
+            <!-- 왼쪽: 번호 선택 카드 -->
+            <section class="panel number-selection">
+                <div class="selection-header">
+                    <div>
+                        <h3>번호 선택</h3>
+                        <p class="selection-sub">번호 6개를 골라주세요</p>
+                    </div>
+                    <button class="auto-btn">🔀 자동 생성</button>
+                </div>
+
+                <div class="grid-container" id="numberGrid"></div>
+
+                <!-- 구매 컨트롤 바 -->
+                <div class="purchase-bar">
+                    <div class="price-info">
+                        <span class="cart-icon">🛒</span>
+                        <div>
+                            <span class="price-label">로또 당 가격</span>
+                            <span class="price-value">₩1,000</span>
+                        </div>
+                    </div>
+                    <div class="quantity-control">
+                        <button class="qty-btn">−</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn">+</button>
+                    </div>
+                    <button class="buy-btn">로또 1개 구매 — ₩1,000</button>
+                </div>
+            </section>
+
+            <!-- 오른쪽 패널 -->
+            <div class="right-panel">
+
+                <!-- 당첨 번호 카드 -->
+                <section class="winning-numbers-card">
+                    <h3>당첨 번호</h3>
+                    <div class="numbers-display">
+                        <span>?</span><span>?</span><span>?</span>
+                        <span>?</span><span>?</span><span>?</span>
+                        <span class="plus">+</span>
+                        <span class="bonus">?</span>
+                    </div>
+                    <p class="winning-sub">아직 당첨 번호가 나오지 않았어요</p>
+                    <button class="generate-btn">↻ 당첨 번호 생성하기</button>
+                </section>
+
+                <!-- 내 로또 카드 -->
+                <section class="panel my-lotto">
+                    <div class="my-lotto-header">
+                        <span>내 로또</span>
+                        <span class="lotto-count">0개</span>
+                    </div>
+                    <div class="empty-state">
+                        <div class="empty-icon">🎟</div>
+                        <p class="empty-title">아직 로또가 없어요</p>
+                        <p class="empty-sub">로또를 구매해보세요!</p>
+                    </div>
+                    <button class="check-btn" disabled>당첨 결과 확인하기</button>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="site-footer">
+        <div class="footer-left">
+            <p class="footer-logo">Beginner Lotto</p>
+            <p class="footer-copy">© 2026 LottoBeginner. For BCSD only.</p>
+        </div>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Responsible Gaming</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        const gridContainer = document.getElementById('numberGrid');
+        for (let i = 1; i <= 45; i++) {
+            const btn = document.createElement('button');
+            btn.classList.add('num-btn');
+            btn.textContent = i;
+            gridContainer.appendChild(btn);
+        }
+    </script>
+
+</body>
+</html>
