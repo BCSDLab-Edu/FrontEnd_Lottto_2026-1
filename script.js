@@ -56,10 +56,6 @@ generate.addEventListener('click', () => {
 
 
 
-
-
-
-
 // 버튼 제작 
 
 const gridContainer = document.getElementById('numberGrid');
@@ -69,3 +65,34 @@ const gridContainer = document.getElementById('numberGrid');
         btn.textContent = i;
         gridContainer.appendChild(btn);
     }
+
+
+//자동 생성
+const auto = document.querySelector('.auto-btn');
+
+
+auto.addEventListener('click', () => {
+
+    document.querySelectorAll('.num-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+
+
+    const autoSelect = [];
+
+    while (autoSelect.length < 6) {
+        const num = Math.floor(Math.random() * 45) + 1;
+        if (autoSelect.includes(num) == false) {
+            autoSelect.push(num);
+        }
+    }   
+
+    document.querySelectorAll('.num-btn').forEach(btn => {
+        if (autoSelect.includes(Number(btn.textContent))) {
+            btn.classList.add('selected');
+        }
+    });
+
+    
+});
+
