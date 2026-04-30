@@ -242,6 +242,8 @@ nav a.active {
     display: flex; align-items: center; justify-content: center;
 }
 
+
+
 .qty-value { font-weight: 700; font-size: 16px; }
 
 .buy-btn {
