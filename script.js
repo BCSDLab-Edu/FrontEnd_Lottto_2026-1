@@ -93,6 +93,19 @@ auto.addEventListener('click', () => {
         }
     });
 
-    
+
 });
 
+// 리셋 버튼
+
+const reset = document.querySelector('.reset-btn');
+
+
+reset.addEventListener('click', () => {
+
+    document.querySelectorAll('.num-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+
+
+});
