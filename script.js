@@ -29,6 +29,30 @@ qtyMinus.addEventListener('click', () => {
 
 
 
+//당첨 번호 생성하기
+
+
+const generate = document.querySelector('.generate-btn');
+
+
+generate.addEventListener('click', () => {
+
+    const win = [];
+
+    while (win.length < 7) {
+        const num = Math.floor(Math.random() * 45) + 1;
+        if (win.includes(num) == false) {
+            win.push(num);
+        }
+    }   
+    const spans = document.querySelectorAll('.numbers-display span:not(.plus)');
+
+    spans.forEach((span, index) => {
+        span.textContent = win[index];
+    });
+});
+
+
 
 
 
