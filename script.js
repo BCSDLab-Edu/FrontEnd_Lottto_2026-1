@@ -1,4 +1,4 @@
-let ticketCount = 0;
+let ticketCount = 1;
 
 function render() {
     document.querySelector('.qty-value').textContent = ticketCount;
@@ -31,27 +31,27 @@ qtyMinus.addEventListener('click', () => {
 
 //당첨 번호 생성하기
 
-
+let winNumbers = [];
 const generate = document.querySelector('.generate-btn');
 
-
 generate.addEventListener('click', () => {
+    winNumbers = []; // 기존 배열 초기화
 
-    const win = [];
-
-    while (win.length < 7) {
+    while (winNumbers.length < 7) {
         const num = Math.floor(Math.random() * 45) + 1;
-        if (win.includes(num) == false) {
-            win.push(num);
+        if (!winNumbers.includes(num)) {
+            winNumbers.push(num);
         }
-    }   
+    }
+
     const spans = document.querySelectorAll('.numbers-display span:not(.plus)');
-
     spans.forEach((span, index) => {
-        span.textContent = win[index];
+        span.textContent = winNumbers[index];
     });
-});
 
+    updateCheckBtn();
+
+});
 
 
 
@@ -138,7 +138,7 @@ let lottoList = [];
 function renderMyLotto() {
     const totalCount = lottoList.reduce((sum, lotto) => sum + lotto.count, 0);
     document.querySelector('.lotto-count').textContent = `${totalCount}개`;
-    
+
     const container = document.querySelector('.my-lotto');
     
     // 개수 업데이트
@@ -171,6 +171,8 @@ function renderMyLotto() {
     // check-btn 바로 앞에 삽입
     const checkBtn = document.querySelector('.check-btn');
     container.insertBefore(list, checkBtn);
+
+    updateCheckBtn();
 }
 
 
@@ -193,3 +195,69 @@ document.querySelector('.buy-btn').addEventListener('click', () => {
     renderMyLotto();
 });
 
+
+
+
+//당첨순위판정로직
+// 당첨 번호 (win 배열에서 앞 6개 = 일반, 마지막 = 보너스)
+// win[0]~win[5] = 일반번호, win[6] = 보너스
+
+function getRank(myNumbers, winNumbers) {
+    const normal = winNumbers.slice(0, 6);
+    const bonus = winNumbers[6];
+    
+    const matchCount = myNumbers.filter(n => normal.includes(n)).length;
+    const bonusMatch = myNumbers.includes(bonus);
+    
+    if (matchCount === 6) return 1;
+    if (matchCount === 5 && bonusMatch) return 2;
+    if (matchCount === 5) return 3;
+    if (matchCount === 4) return 4;
+    if (matchCount === 3) return 5;
+    return 0;
+}
+
+const prizeTable = {
+    1: 2_000_000_000,
+    2: 500_000_000,
+    3: 10_000_000,
+    4: 500_000,
+    5: 5_000,
+    0: 0
+};
+
+function calcResult() {
+    // 순위별 당첨 수 초기화
+    const rankCount = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 0: 0 };
+
+    lottoList.forEach(lotto => {
+        const rank = getRank(lotto.numbers, winNumbers);
+        rankCount[rank] += lotto.count; // count 장 수만큼 더하기
+    });
+
+    // 순위별 당첨금 합산
+    let total = 0;
+    for (const rank in rankCount) {
+        total += prizeTable[rank] * rankCount[rank];
+    }
+
+    return { rankCount, total };
+}
+
+
+//로또 당첨 번호 활성화 
+
+function updateCheckBtn() {
+    const checkBtn = document.querySelector('.check-btn');
+    if (lottoList.length > 0 && winNumbers.length > 0) {
+        checkBtn.disabled = false;
+        checkBtn.style.cursor = 'pointer';
+    } else {
+        checkBtn.disabled = true;
+    }
+}
+
+
+document.querySelector('.check-btn').addEventListener('click', () => {
+    console.log(calcResult()); // 일단 테스트
+});
