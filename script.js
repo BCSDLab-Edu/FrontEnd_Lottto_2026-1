@@ -98,12 +98,12 @@ auto.addEventListener('click', () => {
 const reset = document.querySelector('.reset-btn');
 
 
-reset.addEventListener('click', () => {
+    reset.addEventListener('click', () => {
+        document.querySelectorAll('.num-btn').forEach(btn => {
+            btn.classList.remove('selected');
+        });
 
-    document.querySelectorAll('.num-btn').forEach(btn => {
-        btn.classList.remove('selected');
-    });
-
+        manualSelect = [];
 
 });
 
@@ -133,27 +133,18 @@ document.querySelectorAll('.num-btn').forEach(btn => {
 
 
 let lottoList = []; 
-
-
 function renderMyLotto() {
     const totalCount = lottoList.reduce((sum, lotto) => sum + lotto.count, 0);
     document.querySelector('.lotto-count').textContent = `${totalCount}개`;
 
-    const container = document.querySelector('.my-lotto');
-    
-    // 개수 업데이트
-    document.querySelector('.lotto-count').textContent = `${lottoList.length}개`;
-    
-    // empty-state 숨기기/보이기
     const emptyState = document.querySelector('.empty-state');
     emptyState.style.display = lottoList.length === 0 ? 'block' : 'none';
-    
-    // 로또 카드 목록 렌더링 (기존 목록 지우고 다시 그리기)
+
     document.querySelector('.lotto-list')?.remove();
-    
+
     const list = document.createElement('div');
     list.classList.add('lotto-list');
-    
+
     lottoList.forEach((lotto, index) => {
         const item = document.createElement('div');
         item.classList.add('lotto-item');
@@ -167,10 +158,8 @@ function renderMyLotto() {
         list.appendChild(item);
     });
 
-
-    // check-btn 바로 앞에 삽입
-    const checkBtn = document.querySelector('.check-btn');
-    container.insertBefore(list, checkBtn);
+    // insertBefore 대신 empty-state 다음에 삽입
+    emptyState.insertAdjacentElement('afterend', list);
 
     updateCheckBtn();
 }
@@ -258,6 +247,55 @@ function updateCheckBtn() {
 }
 
 
+
+
+
+// 모달 열기
+function openModal() {
+    const { rankCount, total } = calcResult();
+    
+    const matchLabels = {
+        1: '숫자 6개',
+        2: '숫자 5개 + 보너스',
+        3: '숫자 5개',
+        4: '숫자 4개',
+        5: '숫자 3개'
+    };
+
+    const tbody = document.getElementById('resultTableBody');
+    tbody.innerHTML = ''; // 초기화
+
+    [1, 2, 3, 4, 5].forEach(rank => {
+        const count = rankCount[rank];
+        const prize = prizeTable[rank] * count;
+        const tr = document.createElement('tr');
+        if (count > 0) tr.classList.add('hit'); // 당첨된 행 강조
+        tr.innerHTML = `
+            <td>${rank}등</td>
+            <td>${matchLabels[rank]}</td>
+            <td>${count}</td>
+            <td>₩ ${prize.toLocaleString()}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    // 총 당첨금
+    document.getElementById('totalPrize').textContent = `₩ ${total.toLocaleString()}`;
+
+    document.getElementById('resultModal').classList.add('active');
+}
+// 모달 닫기
+function closeModal() {
+    document.getElementById('resultModal').classList.remove('active');
+}
+
+// 당첨 결과 확인 버튼 → 모달 열기
 document.querySelector('.check-btn').addEventListener('click', () => {
-    console.log(calcResult()); // 일단 테스트
+    openModal();
 });
+
+// 닫기/확인 버튼 → 모달 닫기
+document.querySelector('.modal-close-btn').addEventListener('click', closeModal);
+document.querySelector('.modal-confirm-btn').addEventListener('click', closeModal);
+
+

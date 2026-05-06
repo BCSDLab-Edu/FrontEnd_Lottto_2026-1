@@ -401,3 +401,196 @@ nav a.active {
     margin-top: 4px; 
 }
 
+
+
+
+/* ───── 모달 ───── */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1000;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    width: 420px;
+    background: #ffd400;
+    border-radius: 24px;
+    padding: 28px 26px 24px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* 아이콘 */
+.modal-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+
+    font-size: 24px;
+}
+
+.modal h2 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #4a3b00;
+    margin-bottom: 12px;
+}
+
+.modal p {
+    color: #6b5700;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+/* 테이블 */
+.result-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background: #ffe76a;
+    border-radius: 14px;
+    overflow: hidden;
+
+    margin-bottom: 18px;
+}
+
+.result-table th {
+    background: rgba(255, 255, 255, 0.22);
+    padding: 12px 14px;
+
+    font-size: 11px;
+    font-weight: 700;
+    color: #5f5200;
+    text-align: left;
+}
+
+.result-table td {
+    padding: 14px;
+    font-size: 12px;
+    color: #5f5200;
+    text-align: left;
+
+:    border-top: 1px solid rgba(145, 120, 0, 0.12);
+}
+
+.result-table th:nth-child(3),
+.result-table td:nth-child(3) {
+    text-align: center;
+}
+
+.result-table th:nth-child(4),
+.result-table td:nth-child(4) {
+    text-align: right;
+}
+
+.result-table tr.hit td {
+    font-weight: 800;
+    color: #4a3b00;
+}
+
+/* 총 당첨금 */
+.total-prize {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #e6c900;
+    border: 1px solid rgba(120, 100, 0, 0.18);
+    border-radius: 12px;
+
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+.total-prize span:first-child {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5f5200;
+}
+
+#totalPrize {
+    font-size: 26px;
+    font-weight: 900;
+    color: #0046a8;
+}
+
+/* 버튼 */
+.modal-btns {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-confirm-btn,
+.modal-close-btn {
+    flex: 1;
+    padding: 14px 16px;
+
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.modal-confirm-btn {
+    background: #0046a8;
+    color: white;
+    border: none;
+    box-shadow: 0 6px 12px rgba(0, 70, 168, 0.25);
+}
+
+.modal-close-btn {
+    background: transparent;
+    color: #3f3500;
+    border: 1.5px solid #3f3500;
+}
+
+.modal-confirm-btn:hover,
+.modal-close-btn:hover {
+    transform: translateY(-1px);
+}
+
+.modal-confirm-btn:active,
+.modal-close-btn:active {
+    transform: translateY(0);
+}
+
+/* 모바일 대응 */
+@media (max-width: 520px) {
+    .modal {
+        width: calc(100% - 32px);
+        padding: 24px 18px 20px;
+    }
+
+    .result-table th,
+    .result-table td {
+        padding: 12px 8px;
+        font-size: 11px;
+    }
+
+    #totalPrize {
+        font-size: 22px;
+    }
+}
