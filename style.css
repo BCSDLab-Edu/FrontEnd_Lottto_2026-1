@@ -251,6 +251,12 @@ nav a.active {
 }
 
 /* ───── 내 로또 카드 ───── */
+.my-lotto {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+
 .my-lotto-header {
     display: flex;
     justify-content: space-between;
@@ -266,6 +272,11 @@ nav a.active {
     font-size: 13px;
     color: #6b7280;
 }
+.lotto-list {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
 
 .empty-state {
     text-align: center;
