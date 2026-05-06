@@ -73,27 +73,24 @@ const auto = document.querySelector('.auto-btn');
 
 auto.addEventListener('click', () => {
 
+    // 기존 selected 초기화
     document.querySelectorAll('.num-btn').forEach(btn => {
         btn.classList.remove('selected');
     });
+    manualSelect = []; // 배열도 초기화
 
-
-    const autoSelect = [];
-
-    while (autoSelect.length < 6) {
+    while (manualSelect.length < 6) {
         const num = Math.floor(Math.random() * 45) + 1;
-        if (autoSelect.includes(num) == false) {
-            autoSelect.push(num);
+        if (!manualSelect.includes(num)) {
+            manualSelect.push(num);
         }
-    }   
+    }
 
     document.querySelectorAll('.num-btn').forEach(btn => {
-        if (autoSelect.includes(Number(btn.textContent))) {
+        if (manualSelect.includes(Number(btn.textContent))) {
             btn.classList.add('selected');
         }
     });
-
-
 });
 
 // 리셋 버튼
@@ -109,3 +106,90 @@ reset.addEventListener('click', () => {
 
 
 });
+
+
+//손수 선택
+
+
+let manualSelect = [];
+
+document.querySelectorAll('.num-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        
+        if (btn.classList.contains('selected')) {
+            btn.classList.remove('selected');
+            manualSelect = manualSelect.filter(num => num !== Number(btn.textContent));
+            
+        } else {
+            if (manualSelect.length < 6) {
+                btn.classList.add('selected');
+                manualSelect.push(Number(btn.textContent));
+            }
+        }
+    });
+});
+
+
+
+
+let lottoList = []; 
+
+
+function renderMyLotto() {
+    const totalCount = lottoList.reduce((sum, lotto) => sum + lotto.count, 0);
+    document.querySelector('.lotto-count').textContent = `${totalCount}개`;
+    
+    const container = document.querySelector('.my-lotto');
+    
+    // 개수 업데이트
+    document.querySelector('.lotto-count').textContent = `${lottoList.length}개`;
+    
+    // empty-state 숨기기/보이기
+    const emptyState = document.querySelector('.empty-state');
+    emptyState.style.display = lottoList.length === 0 ? 'block' : 'none';
+    
+    // 로또 카드 목록 렌더링 (기존 목록 지우고 다시 그리기)
+    document.querySelector('.lotto-list')?.remove();
+    
+    const list = document.createElement('div');
+    list.classList.add('lotto-list');
+    
+    lottoList.forEach((lotto, index) => {
+        const item = document.createElement('div');
+        item.classList.add('lotto-item');
+        item.innerHTML = `
+            <div>
+                <p class="lotto-item-title">로또 #${index + 1} · ${lotto.count}장</p>
+                <p class="lotto-item-numbers">${lotto.numbers.join(' • ')}</p>
+            </div>
+            <span>›</span>
+        `;
+        list.appendChild(item);
+    });
+
+
+    // check-btn 바로 앞에 삽입
+    const checkBtn = document.querySelector('.check-btn');
+    container.insertBefore(list, checkBtn);
+}
+
+
+document.querySelector('.buy-btn').addEventListener('click', () => {
+    if (manualSelect.length !== 6) {
+        alert('번호 6개를 선택해주세요!');
+        return;
+    }
+    
+    lottoList.push({
+        numbers: [...manualSelect],
+        count: ticketCount
+    });    
+    // 초기화
+    manualSelect = [];
+    document.querySelectorAll('.num-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+    
+    renderMyLotto();
+});
+
