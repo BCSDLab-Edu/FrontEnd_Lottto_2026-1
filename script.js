@@ -95,6 +95,10 @@ document.querySelector('.generate-btn').addEventListener('click', () => {
         span.textContent = winNumbers[i];
     });
 
+    //문구 변경
+    document.querySelector('.winning-sub').textContent = '이번 주 당첨 번호입니다.';
+
+
     updateCheckBtn(); // 당첨번호가 생겼으니 버튼 활성화 여부 재확인
 });
 
